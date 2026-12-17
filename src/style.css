@@ -137,7 +137,7 @@ nav {
   gap: clamp(8px, 2vw, 36px);
   font-size: 18px;
 }
-.flavours {
+nav button[aria-current] {
   text-decoration: underline;
   text-underline-offset: 8px;
 }

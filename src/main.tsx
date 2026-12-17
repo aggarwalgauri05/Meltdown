@@ -139,16 +139,33 @@ function App() {
             Meltdown
           </button>
           <nav>
-            <button className="flavours" onClick={shop}>
+            <button
+              aria-current={page === "shop" ? "page" : undefined}
+              className="flavours"
+              onClick={shop}
+            >
               Flavours
             </button>
-            <button className="deskNav" onClick={() => section("factory")}>
+            <button
+              className="deskNav"
+              aria-current={page === "factory" ? "location" : undefined}
+              onClick={() => section("factory")}
+            >
               The factory
             </button>
-            <button className="deskNav" onClick={() => section("reviews")}>
+            <button
+              className="deskNav"
+              aria-current={page === "reviews" ? "location" : undefined}
+              onClick={() => section("reviews")}
+            >
               Reviews
             </button>
-            <button onClick={() => go("offers")}>Offers</button>
+            <button
+              aria-current={page === "offers" ? "page" : undefined}
+              onClick={() => go("offers")}
+            >
+              Offers
+            </button>
             <button
               aria-label="Favourites"
               onClick={() => (saved ? shop() : go("saved"))}
