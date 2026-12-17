@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { menu, money, unit } from "./shop";
 import { Pint, Size } from "./Counter";
 
-import {descriptions} from "./shop"
+import { descriptions } from "./shop";
 function Gear({ x, y, r }: { x: number; y: number; r: number }) {
   return (
     <g transform={"translate(" + x + " " + y + ") scale(" + r / 40 + ")"}>

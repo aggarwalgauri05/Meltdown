@@ -42,7 +42,7 @@ export function Checkout({
     [expiry, E] = useState(""),
     [cvv, V] = useState(""),
     [name, H] = useState("");
-  const [flip,turn]=useState(false)
+  const [flip, turn] = useState(false);
   const [busy, wait] = useState(false),
     [failed, F] = useState(false);
   const errors = address.map((v, i) =>
@@ -176,7 +176,20 @@ export function Checkout({
                   F(false);
                 }}
               >
-                <span aria-hidden="true" className={'brandMark '+(a==='Google Pay'?'gpay':a==='PhonePe'?'phonepe':'paytm')}>{a==='Google Pay'?'G':a==='PhonePe'?'पे':'paytm'}</span>{a}
+                <span
+                  aria-hidden="true"
+                  className={
+                    "brandMark " +
+                    (a === "Google Pay"
+                      ? "gpay"
+                      : a === "PhonePe"
+                        ? "phonepe"
+                        : "paytm")
+                  }
+                >
+                  {a === "Google Pay" ? "G" : a === "PhonePe" ? "पे" : "paytm"}
+                </span>
+                {a}
               </button>
             ))}
           </div>
@@ -205,11 +218,29 @@ export function Checkout({
             in.
           </p>
           <div className="demoCard" aria-hidden="true">
-<div className={flip?'plastic flipped':'plastic'}>
-<div className="front"><div>Meltdown <span>{num?networks[cards.findIndex(c=>c.startsWith(num))]:'Demo card'}</span></div>
-<i/><b>{num.padEnd(16,'•').match(/.{4}/g)?.join(' ')}</b>
-<div>{name||'DEMO USER'}<span>{expiry||'MM/YY'}</span></div></div>
-<div className="reverse"><div/><p>Test CVV　{cvv||'•••'}</p>Demo only</div></div></div>
+            <div className={flip ? "plastic flipped" : "plastic"}>
+              <div className="front">
+                <div>
+                  Meltdown{" "}
+                  <span>
+                    {num
+                      ? networks[cards.findIndex((c) => c.startsWith(num))]
+                      : "Demo card"}
+                  </span>
+                </div>
+                <i />
+                <b>{num.padEnd(16, "•").match(/.{4}/g)?.join(" ")}</b>
+                <div>
+                  {name || "DEMO USER"}
+                  <span>{expiry || "MM/YY"}</span>
+                </div>
+              </div>
+              <div className="reverse">
+                <div />
+                <p>Test CVV　{cvv || "•••"}</p>Demo only
+              </div>
+            </div>
+          </div>
           {cards.map((n, i) => (
             <button
               key={n}
@@ -246,7 +277,9 @@ export function Checkout({
               {title}
               <input
                 autoComplete="off"
-                onFocus={()=>turn(i===1)} onBlur={()=>turn(false)} placeholder={demo}
+                onFocus={() => turn(i === 1)}
+                onBlur={() => turn(false)}
+                placeholder={demo}
                 value={v}
                 onChange={(e) => {
                   let val = e.target.value.toUpperCase();
@@ -284,7 +317,13 @@ export function Checkout({
           Payment declined. Your bag is safe. Try demo@upi or another method.
         </p>
       )}
-{busy&&<div role="status" className="processing"><div>Meltdown<b>Preparing your order…</b></div></div>}
+      {busy && (
+        <div role="status" className="processing">
+          <div>
+            Meltdown<b>Preparing your order…</b>
+          </div>
+        </div>
+      )}
       <div className="pay">
         <button
           className="mobile"

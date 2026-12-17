@@ -15,7 +15,7 @@ for (const width of record ? [1440] : [360, 768, 1440]) {
   page.on("pageerror", (err) => {
     throw err;
   });
-  const wait = (delay = 1750) => page.waitForTimeout(record ? delay : 90);
+  const wait = (delay = 1450) => page.waitForTimeout(record ? delay : 90);
   const button = (name) => page.getByRole("button", { name, exact: true });
   const tap = async (locator) => {
     await locator.click();
@@ -57,7 +57,10 @@ for (const width of record ? [1440] : [360, 768, 1440]) {
   await click("Fruity");
   await click("All");
   await click("Save Strawberry Breakdown");
-  await click("Add Strawberry Breakdown");
+  await click("View Strawberry Breakdown");
+  await click("250 ml");
+  await click("125 ml");
+  await click("Add to bag · ₹299");
   await click("Add Chocolate Therapy");
   await click("Add Pistachio Panic");
   await wait(2800);
@@ -70,6 +73,7 @@ for (const width of record ? [1440] : [360, 768, 1440]) {
   await wait();
   await click("Choose a coupon");
   await shot("03-offers");
+  await tap(button("Reveal savings").first());
   await page.getByLabel("Coupon code").fill("oops");
   await tap(page.locator("form button"));
   await tap(page.locator(".ticket .cta").first());
@@ -81,6 +85,8 @@ for (const width of record ? [1440] : [360, 768, 1440]) {
   await click("Use address");
   await click("Card");
   await tap(page.locator("fieldset button").filter({ hasText: "Visa" }));
+  await page.getByPlaceholder("123").focus();
+  await wait();
   await click("Net banking");
   await click("HDFC");
   await click("UPI");
@@ -96,6 +102,7 @@ for (const width of record ? [1440] : [360, 768, 1440]) {
   await wait();
   await tap(page.locator(".pay .cta"));
   await page.locator(".receipt").waitFor();
+  await page.waitForTimeout(1250);
   await shot("05-success");
   await wait(4300);
   await click("Continue shopping");

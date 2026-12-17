@@ -1,4 +1,4 @@
-import {MobileBar,Truck,Journey,useMagnet} from './Effects'
+import { MobileBar, Truck, Journey, useMagnet } from "./Effects";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import { ShoppingBag, Heart, ArrowLeft, Check } from "lucide-react";
@@ -22,7 +22,7 @@ import { Counter, Stack } from "./Counter";
 import { Bag, Summary, Offers } from "./Bag";
 import { Checkout } from "./Checkout";
 import { Home } from "./Home";
-import "./extras.css"
+import "./extras.css";
 type Receipt = {
   lines: Line[];
   date: string;
@@ -44,7 +44,7 @@ function go(to: string) {
   window.scrollTo(0, 0);
 }
 function App() {
- useMagnet()
+  useMagnet();
   const [data, set] = useState(read),
     [page, route] = useState(location.hash.slice(1)),
     [reset, bump] = useState(0),
@@ -182,7 +182,11 @@ function App() {
           </nav>
         </div>
       </header>
-      <main key={landing?"landing":page} className={landing ? "" : "shell"} tabIndex={-1}>
+      <main
+        key={landing ? "landing" : page}
+        className={landing ? "" : "shell"}
+        tabIndex={-1}
+      >
         {landing ? (
           <Home
             shop={shop}
@@ -193,37 +197,45 @@ function App() {
           />
         ) : page === "success" && order ? (
           <section className="receipt">
-<Journey stage={2}/><Truck/><div className="unfold">
-            <div className="mini">
-              <Stack lines={order.lines} />
-            </div>
-            <strong>
-              <Check /> Order confirmed
-            </strong>
-            <h1>Sweet success!</h1>
-            <p>
-              {order.id} · {order.date}
-            </p>
-            <h3>
-              {order.method === "Cash on delivery" ? "Due on delivery" : "Paid"}{" "}
-              {money(order.total)} · {order.method}
-            </h3>
-            <p>Arriving {order.eta}</p>
-            {order.lines.map((l) => (
-              <div className="receiptLine" key={key(l)}>
-                <span>
-                  {menu[l.id].name} · {sizes[l.size]} × {l.q}
-                </span>
-                {money(unit(l.id, l.size).price * l.q)}
+            <Journey stage={2} />
+            <Truck />
+            <div className="unfold">
+              <div className="mini">
+                <Stack lines={order.lines} />
               </div>
-            ))}
-            <button className="cta" onClick={shop}>
-              Continue shopping
-            </button>
-            <button onClick={() => window.print()}>Print or save PDF</button>
-          </div></section>
+              <strong>
+                <Check /> Order confirmed
+              </strong>
+              <h1>Sweet success!</h1>
+              <p>
+                {order.id} · {order.date}
+              </p>
+              <h3>
+                {order.method === "Cash on delivery"
+                  ? "Due on delivery"
+                  : "Paid"}{" "}
+                {money(order.total)} · {order.method}
+              </h3>
+              <p>Arriving {order.eta}</p>
+              {order.lines.map((l) => (
+                <div className="receiptLine" key={key(l)}>
+                  <span>
+                    {menu[l.id].name} · {sizes[l.size]} × {l.q}
+                  </span>
+                  {money(unit(l.id, l.size).price * l.q)}
+                </div>
+              ))}
+              <button className="cta" onClick={shop}>
+                Continue shopping
+              </button>
+              <button onClick={() => window.print()}>Print or save PDF</button>
+            </div>
+          </section>
         ) : ["bag", "checkout", "offers"].includes(page) ? (
-          <section className="inner">{!offers&&lines.length>0&&<Journey stage={checkout?1:0}/>}
+          <section className="inner">
+            {!offers && lines.length > 0 && (
+              <Journey stage={checkout ? 1 : 0} />
+            )}
             <button
               className="back"
               onClick={() => go(page === "bag" ? "shop" : "bag")}
@@ -316,7 +328,9 @@ function App() {
           />
         )}
       </main>
-      {!checkout&&<MobileBar page={landing?"home":page} count={b.count}/>}
+      {!checkout && (
+        <MobileBar page={landing ? "home" : page} count={b.count} />
+      )}
       <footer className={checkout ? "credit checkoutCredit" : "credit"}>
         Made with ❤️ by Gauri
       </footer>

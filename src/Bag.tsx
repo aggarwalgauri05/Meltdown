@@ -1,6 +1,6 @@
-import {Amount,celebrate} from './Effects'
-import melty from './melty.webp'
-import { useState,useRef,useEffect } from "react";
+import { Amount, celebrate } from "./Effects";
+import melty from "./melty.webp";
+import { useState, useRef, useEffect } from "react";
 import { ArrowRight, Trash2, Ticket, Copy } from "lucide-react";
 import { key, menu, money, unit, type Bill, type Line } from "./shop";
 import { Size, Step, Pint } from "./Counter";
@@ -41,9 +41,11 @@ export function Summary({
         Delivery <span>{b.fee ? money(b.fee) : "Free"}</span>
       </p>
       <p className="total">
-        Total payable <Amount value={b.total}/>
+        Total payable <Amount value={b.total} />
       </p>
-      <strong>You save <Amount value={b.mrp - b.subtotal + b.saving}/></strong>
+      <strong>
+        You save <Amount value={b.mrp - b.subtotal + b.saving} />
+      </strong>
       {checkout && (
         <button className="cta" onClick={checkout}>
           Checkout <ArrowRight />
@@ -70,12 +72,29 @@ export function Bag({
   return (
     <>
       <div className="cold">
-<div className="cooler" aria-hidden="true">{lines.slice(-4).map(l=><Pint key={key(l)} id={l.id}/>)}<div>Meltdown</div></div>
-<div className="delivery">{!b.fee&&<img src={melty} alt=""/>}
-        {b.fee
-          ? "Add " + money(1000 - b.subtotal) + " more for free delivery"
-          : "Free delivery unlocked"}
-<div className="track"><div style={{transform:'scaleX('+ Math.min(1,b.subtotal/1000)+')'}}/></div></div>
+        <div className="cooler" aria-hidden="true">
+          {lines
+            .flatMap((l) =>
+              Array.from({ length: Math.min(l.q, 4) }, (_, i) => (
+                <Pint key={key(l) + ":" + i} id={l.id} />
+              )),
+            )
+            .slice(-4)}
+          <div>Meltdown</div>
+        </div>
+        <div className="delivery">
+          {!b.fee && <img src={melty} alt="" />}
+          {b.fee
+            ? "Add " + money(1000 - b.subtotal) + " more for free delivery"
+            : "Free delivery unlocked"}
+          <div className="track">
+            <div
+              style={{
+                transform: "scaleX(" + Math.min(1, b.subtotal / 1000) + ")",
+              }}
+            />
+          </div>
+        </div>
       </div>
       {lines.map((l) => (
         <div className="line" key={key(l)}>
@@ -130,7 +149,7 @@ export function Offers({
           "Unknown code. Check the spelling or choose an offer below.",
       );
     if (chosen) return;
-    if(o===b.offers.find(d=>!d.reason))celebrate();
+    if (o === b.offers.find((d) => !d.reason)) celebrate();
     C(o.code);
     setTimeout(() => {
       if (location.hash === "#offers") apply(o.code);
@@ -184,10 +203,9 @@ export function Offers({
                   key={o.code}
                 >
                   <div>
-                    {!locked && !i && (
-                      <strong>Best offer</strong>
-                    )}
-                    <h3>{o.title}</h3>{!locked&&<Scratch amount={o.paise/100}/>}
+                    {!locked && !i && <strong>Best offer</strong>}
+                    <h3>{o.title}</h3>
+                    {!locked && <Scratch amount={o.paise / 100} />}
                     <small>On orders of {money(o.min)} or more</small>
                     <details>
                       <summary>Valid through {o.expires}</summary>One code per
@@ -229,21 +247,52 @@ export function Offers({
     </>
   );
 }
-function Scratch({amount}:{amount:number}){
-const canvas=useRef<HTMLCanvasElement>(null)
-const [open,reveal]=useState(false)
-useEffect(()=>{
-const ctx=canvas.current?.getContext('2d')
-if(!ctx)return
-ctx.fillStyle='#fff3e1';ctx.fillRect(0,0,340,84);ctx.fillStyle='#87091b';ctx.font='bold 26px sans-serif';ctx.textAlign='center';ctx.fillText('Scratch for savings',170,52)
-ctx.globalCompositeOperation='destination-out'
-},[])
-return <button className="scratch" aria-label={open?'Save '+money(amount):'Reveal savings'} onClick={()=>reveal(true)}>
-Save <Amount value={amount}/>
-{!open&&<canvas aria-hidden="true" width={340} height={84} ref={canvas} onPointerDown={e=>e.currentTarget.setPointerCapture(e.pointerId)} onPointerMove={e=>{
-const c=e.currentTarget
-if(!c.hasPointerCapture(e.pointerId))return
-const r=c.getBoundingClientRect(),ctx=c.getContext('2d')!
-ctx.beginPath();ctx.arc((e.clientX-r.left)*340/r.width,(e.clientY-r.top)*84/r.height,40,0,Math.PI*2);ctx.fill()
-}} onPointerUp={()=>reveal(true)}/>}</button>
+function Scratch({ amount }: { amount: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [open, reveal] = useState(false);
+  useEffect(() => {
+    const ctx = canvas.current?.getContext("2d");
+    if (!ctx) return;
+    ctx.fillStyle = "#fff3e1";
+    ctx.fillRect(0, 0, 340, 84);
+    ctx.fillStyle = "#87091b";
+    ctx.font = "bold 26px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Scratch for savings", 170, 52);
+    ctx.globalCompositeOperation = "destination-out";
+  }, []);
+  return (
+    <button
+      className="scratch"
+      aria-label={open ? "Save " + money(amount) : "Reveal savings"}
+      onClick={() => reveal(true)}
+    >
+      Save {open ? <Amount value={amount} countUp /> : money(amount)}
+      {!open && (
+        <canvas
+          aria-hidden="true"
+          width={340}
+          height={84}
+          ref={canvas}
+          onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+          onPointerMove={(e) => {
+            const c = e.currentTarget;
+            if (!c.hasPointerCapture(e.pointerId)) return;
+            const r = c.getBoundingClientRect(),
+              ctx = c.getContext("2d")!;
+            ctx.beginPath();
+            ctx.arc(
+              ((e.clientX - r.left) * 340) / r.width,
+              ((e.clientY - r.top) * 84) / r.height,
+              40,
+              0,
+              Math.PI * 2,
+            );
+            ctx.fill();
+          }}
+          onPointerUp={() => reveal(true)}
+        />
+      )}
+    </button>
+  );
 }

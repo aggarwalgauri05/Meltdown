@@ -20,6 +20,7 @@ npx playwright install chromium --only-shell
 node home-check.mjs
 node header-check.mjs
 node edge.mjs
+node polish-check.mjs
 node journey.mjs
 node journey.mjs --video
 ```
@@ -35,6 +36,15 @@ Visitors can cycle through all twelve flavours, order directly at the factory or
 I wanted shoppers to see a flavour change the order before they reached the bag. The opening cone is an optional trio. The bag is empty until the shopper adds the trio or picks a tub. A new scoop drops onto the cone when a flavour is added. The cone visualises up to three tubs. Line items and totals always include the full order. The receipt rebuilds the cone from the order snapshot.
 
 A cherry-red wordmark, cream paper, pink arch and individual tub illustrations give the shop its parlour identity. The catalogue uses a menu layout and keeps size, price and quantity together. Wide layouts keep the cone visible. On phones the list gets the full width below the cone, and the final payment action stays within reach. During review I corrected a header that covered offer navigation and a bag control that stretched across the row. Reduced motion removes entrance, tear and scoop animations.
+
+## Details to try
+
+- Click a tub or its name to preview the taste, sample ingredients and size-specific markdown. Escape closes the native dialog. The plus button still adds a tub directly.
+- The insulated box shows up to four tubs, counting repeated quantities. The progress bar tracks the pre-coupon subtotal. The complete item list and receipt always include the whole order.
+- Drag, tap or press Enter on a savings strip. A canvas erases the coating as the pointer moves. Applying the best eligible deal triggers sprinkles. The coupon rules work without revealing the strip.
+- Pick a demo card and focus the CVV field to turn the card over. Payment app marks are stylised text cues. No real credentials or authentication are needed.
+- On small screens five shortcuts float above the bottom edge. During checkout the exact payable amount and payment action take their place. Motion effects respect the device reduced-motion preference.
+- src/Effects.tsx contains shared motion, navigation, order milestones and the delivery illustration. Animated amounts are display-only. They never feed the pricing calculation.
 
 ## Architecture
 
