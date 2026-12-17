@@ -23,6 +23,10 @@ for (const width of record ? [1440] : [360, 768, 1440]) {
   };
   const click = async (name) => tap(button(name));
   const shot = async (name) => {
+    assert.equal(
+      await page.locator("footer").innerText(),
+      "Made with ❤️ by Gauri",
+    );
     await page.waitForTimeout(850);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: dir + "/" + name + ".png", fullPage: true });
@@ -31,6 +35,23 @@ for (const width of record ? [1440] : [360, 768, 1440]) {
     console.log(width, name);
   };
   await page.goto("file://" + process.cwd() + "/dist/index.html");
+  await shot("00-parlour");
+  await click("Ring the service bell");
+  if (record) {
+    await click("The factory");
+    await click("Next flavour");
+    await click("Next flavour");
+    await page
+      .locator("#quiz")
+      .evaluate((el) => el.scrollIntoView({ behavior: "smooth" }));
+    await wait();
+    await click("Need a hug");
+    await click("Fruity");
+    await click("Reviews");
+    await wait();
+    await click("Meltdown home");
+  }
+  await tap(page.getByRole("button", { name: "Get scooping" }));
   await shot("01-shop");
   await wait(3100);
   await click("Fruity");

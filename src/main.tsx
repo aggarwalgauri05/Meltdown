@@ -20,6 +20,7 @@ import {
 import { Counter, Stack } from "./Counter";
 import { Bag, Summary, Offers } from "./Bag";
 import { Checkout } from "./Checkout";
+import { Home } from "./Home";
 type Receipt = {
   lines: Line[];
   date: string;
@@ -121,13 +122,37 @@ function App() {
     <>
       <header>
         <div className="shell">
-          <button className="logo" onClick={shop}>
+          <button
+            className="logo"
+            aria-label="Meltdown home"
+            onClick={() => go("home")}
+          >
             Meltdown
           </button>
           <nav>
             <button className="flavours" onClick={shop}>
               Flavours
             </button>
+            {(!page || page === "home") && (
+              <>
+                <button
+                  className="deskNav"
+                  onClick={() =>
+                    document.querySelector("#factory")?.scrollIntoView()
+                  }
+                >
+                  The factory
+                </button>
+                <button
+                  className="deskNav"
+                  onClick={() =>
+                    document.querySelector("#reviews")?.scrollIntoView()
+                  }
+                >
+                  Reviews
+                </button>
+              </>
+            )}
             <button onClick={() => go("offers")}>Offers</button>
             <button
               aria-label="Favourites"
@@ -142,8 +167,16 @@ function App() {
           </nav>
         </div>
       </header>
-      <main className="shell" tabIndex={-1}>
-        {page === "success" && order ? (
+      <main className={!page || page === "home" ? "" : "shell"} tabIndex={-1}>
+        {!page || page === "home" ? (
+          <Home
+            shop={shop}
+            buy={(id, size) => {
+              set({ ...data, lines: add(lines, { id, size, q: 1 }) });
+              go("bag");
+            }}
+          />
+        ) : page === "success" && order ? (
           <section className="receipt">
             <div className="mini">
               <Stack lines={order.lines} />
@@ -254,6 +287,9 @@ function App() {
           />
         )}
       </main>
+      <footer className={checkout ? "credit checkoutCredit" : "credit"}>
+        Made with ❤️ by Gauri
+      </footer>
       {notice.msg && (
         <div className="toast" role="status">
           {notice.msg}
