@@ -31,7 +31,7 @@ The last two commands write screenshots and a WebM recording to test-results. Br
 
 The root page opens on Mr. Melty’s illustrated counter. The striped awning, mascot entrance and machine gears use GSAP with ScrollTrigger. CSS animates the conveyor, flavour pipe and marquee. The bell chimes on interaction when motion is on. The pause control and reduced-motion setting disable ambient movement. The Flavours link and Get scooping open the catalogue. Selecting the logo returns to the parlour.
 
-Visitors can cycle through all twelve flavours, order directly at the factory or use the two-question quiz. The quiz is a small lookup table. The scoop wall accepts real user input, stored in this browser under melty-notes. No reviews are prewritten or shared across devices. The shop credit appears in a shared footer below every view.
+Visitors can cycle through all twelve flavours, order directly at the factory or use the two-question quiz. The quiz is a small lookup table. The scoop wall accepts real user input, stored in this browser under melty-notes-v2. No reviews are prewritten or shared across devices. The shop credit appears in a shared footer below every view.
 
 I wanted shoppers to see a flavour change the order before they reached the bag. The opening cone is an optional trio. The bag is empty until the shopper adds the trio or picks a tub. A new scoop drops onto the cone when a flavour is added. The cone visualises up to three tubs. Line items and totals always include the full order. The receipt rebuilds the cone from the order snapshot.
 

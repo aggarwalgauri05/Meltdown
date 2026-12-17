@@ -71,7 +71,8 @@ type Note = { flavour: string; score: number; body: string };
 function Reviews() {
   const [notes, set] = useState<Note[]>(() => {
     try {
-      return JSON.parse(localStorage.getItem("melty-notes") || "[]");
+      localStorage.removeItem("melty-notes");
+      return JSON.parse(localStorage.getItem("melty-notes-v2") || "[]");
     } catch {
       return [];
     }
@@ -113,7 +114,7 @@ function Reviews() {
           B("");
           S(0);
           try {
-            localStorage.setItem("melty-notes", JSON.stringify(next));
+            localStorage.setItem("melty-notes-v2", JSON.stringify(next));
             M("Pinned to your wall!");
           } catch {
             M("Visible until you close this page.");
