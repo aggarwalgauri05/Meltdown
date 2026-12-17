@@ -1,4 +1,6 @@
-import { useState, useEffect } from "react";
+import {fly} from './Effects'
+import {descriptions} from './shop'
+import { useState, useEffect,useRef } from "react";
 import {
   ArrowRight,
   Heart,
@@ -111,6 +113,7 @@ export function Counter({
   open,
   put,
 }: Props) {
+  const [view,previewTub]=useState<number|null>(null)
   const [variants, set] = useState<Record<number, number>>({}),
     [filter, F] = useState("All"),
     [query, Q] = useState(""),
@@ -241,7 +244,7 @@ export function Counter({
           </button>
         )}
         {loading ? (
-          <div role="status" className="loader">
+          <div role="status" className="loader"><img src={art(lines.at(-1)?.id??0,"s")} alt=""/>
             Scooping…
           </div>
         ) : !list.length ? (
@@ -264,7 +267,7 @@ export function Counter({
             return (
               <article key={p.id} className="flavour">
                 <div className="image">
-                  <Pint id={p.id} />
+                  <button className="zoomTub" aria-label={'View '+p.name} onClick={()=>previewTub(p.id)}><Pint id={p.id} /></button>
                   <button
                     className="heart"
                     aria-label={"Save " + p.name}
@@ -279,7 +282,7 @@ export function Counter({
                 </div>
                 <div className="name">
                   <small>Meltdown</small>
-                  <h2>{p.name}</h2>
+                  <h2><button className="nameLink" onClick={()=>previewTub(p.id)}>{p.name}</button></h2>
                 </div>
                 <Size {...p} change={(n) => set({ ...variants, [p.id]: n })} />
                 <div className="price">
@@ -294,7 +297,7 @@ export function Counter({
                   <button
                     className="plus"
                     aria-label={"Add " + p.name}
-                    onClick={() => put({ id: p.id, size: p.size, q: 1 })}
+                    onClick={e => {fly(e.currentTarget,art(p.id,'s'));put({ id: p.id, size: p.size, q: 1 })}}
                   >
                     <Plus />
                   </button>
@@ -304,6 +307,25 @@ export function Counter({
           })
         )}
       </section>
+{view!==null&&<QuickView id={view} initial={variants[view]||0} close={()=>previewTub(null)} choose={size=>{set({...variants,[view]:size});const q=lines.find(l=>l.id===view&&l.size===size)?.q||0;put({id:view,size,q:q+1})}}/>}
     </div>
   );
+}
+const ingredients=['Strawberries, cream, milk, sugar','Pistachios, cream, milk, sugar, salt','Cocoa, chocolate, milk, cream, sugar','Mango, water, sugar, lime','Vanilla bean, milk, cream, sugar','Blueberries, water, sugar, lemon','Coffee, milk, cream, sugar','Mint, dark chocolate, cream, milk, sugar','Lemon juice, zest, water, sugar','Raspberries, water, sugar','Chocolate cookies, vanilla, cream, milk','Caramel, butter, salt, cream, milk']
+function QuickView({id,initial,choose,close}:{id:number,initial:number,choose:(size:number)=>void,close:()=>void}){
+const ref=useRef<HTMLDialogElement>(null)
+const [size,set]=useState(initial)
+const p=menu[id],u=unit(id,size)
+useEffect(()=>{const el=ref.current!;el.showModal();return()=>el.close()},[])
+return <dialog ref={ref} className="quick" aria-labelledby="flavourName" onCancel={close} onClick={e=>{if(e.target===ref.current)close()}}>
+<div className="quickBody">
+<button className="dismiss" aria-label="Close preview" onClick={close}><X/></button>
+<div className="displayTub" style={{background:p.color}}>
+<img alt="" className="floatScoop" src={art(id,'s')}/><Pint id={id}/><span>✦</span><span>✧</span>
+</div>
+<div className="tasting"><small>Meltdown · {p.tags}</small><h2 id="flavourName">{p.name}</h2><p>{descriptions[id]}</p><b>What’s inside</b><p>{ingredients[id]}.</p>
+<div className="chips">{sizes.map((v,i)=><button key={v} aria-pressed={size===i} onClick={()=>set(i)}>{v}</button>)}</div>
+<p><del>{money(u.mrp)}</del> · {u.discount}% off</p>
+<button className="cta" onClick={e=>{fly(e.currentTarget,art(id,'s'));ref.current?.close();choose(size);close()}}>Add to bag · {money(u.price)}</button></div>
+</div></dialog>
 }

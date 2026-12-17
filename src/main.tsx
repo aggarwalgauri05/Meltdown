@@ -1,3 +1,4 @@
+import {MobileBar,Truck,Journey,useMagnet} from './Effects'
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import { ShoppingBag, Heart, ArrowLeft, Check } from "lucide-react";
@@ -21,6 +22,7 @@ import { Counter, Stack } from "./Counter";
 import { Bag, Summary, Offers } from "./Bag";
 import { Checkout } from "./Checkout";
 import { Home } from "./Home";
+import "./extras.css"
 type Receipt = {
   lines: Line[];
   date: string;
@@ -42,6 +44,7 @@ function go(to: string) {
   window.scrollTo(0, 0);
 }
 function App() {
+ useMagnet()
   const [data, set] = useState(read),
     [page, route] = useState(location.hash.slice(1)),
     [reset, bump] = useState(0),
@@ -179,7 +182,7 @@ function App() {
           </nav>
         </div>
       </header>
-      <main className={landing ? "" : "shell"} tabIndex={-1}>
+      <main key={landing?"landing":page} className={landing ? "" : "shell"} tabIndex={-1}>
         {landing ? (
           <Home
             shop={shop}
@@ -190,6 +193,7 @@ function App() {
           />
         ) : page === "success" && order ? (
           <section className="receipt">
+<Journey stage={2}/><Truck/><div className="unfold">
             <div className="mini">
               <Stack lines={order.lines} />
             </div>
@@ -217,9 +221,9 @@ function App() {
               Continue shopping
             </button>
             <button onClick={() => window.print()}>Print or save PDF</button>
-          </section>
+          </div></section>
         ) : ["bag", "checkout", "offers"].includes(page) ? (
-          <section className="inner">
+          <section className="inner">{!offers&&lines.length>0&&<Journey stage={checkout?1:0}/>}
             <button
               className="back"
               onClick={() => go(page === "bag" ? "shop" : "bag")}
@@ -312,6 +316,7 @@ function App() {
           />
         )}
       </main>
+      {!checkout&&<MobileBar page={landing?"home":page} count={b.count}/>}
       <footer className={checkout ? "credit checkoutCredit" : "credit"}>
         Made with ❤️ by Gauri
       </footer>

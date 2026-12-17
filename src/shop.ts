@@ -106,3 +106,18 @@ export function bill(lines: Line[], code = "") {
   };
 }
 export type Bill = ReturnType<typeof bill>;
+
+export const descriptions = [
+  "Pink, jammy and a little tart. Think strawberries folded through a cloud of cream.",
+  "Roasted pistachios, a pinch of salt and a slow, nutty finish.",
+  "A dark cocoa scoop with pockets of melting chocolate.",
+  "A bright, sunny mango sorbet. One of our four vegan flavours.",
+  "Soft vanilla and tiny specks of bean. Pair it with Coffee Crush.",
+  "A tangy blueberry swirl for the purple-tongue club. Vegan.",
+  "Cold coffee in scoop form with a bittersweet espresso finish.",
+  "Cool mint with little shards of dark chocolate in every scoop.",
+  "A sharp, zingy lemon sorbet for hot afternoons. Vegan.",
+  "Tart raspberry with a ruby-red swirl. Vegan.",
+  "Vanilla cream with a very generous helping of chocolate cookie crumbs.",
+  "Buttery ribbons of caramel with a salty little kick.",
+];
