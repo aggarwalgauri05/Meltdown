@@ -132,74 +132,94 @@ export function Offers({
   }
   return (
     <>
-      <form
-        className="actions"
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit(input);
-        }}
-      >
-        <input
-          aria-label="Coupon code"
-          placeholder="Enter a code"
-          value={input}
-          onChange={(e) => {
-            I(e.target.value);
-            E("");
+      {b.count > 0 ? (
+        <form
+          className="actions"
+          onSubmit={(e) => {
+            e.preventDefault();
+            submit(input);
           }}
-        />
-        <button className="cta">Apply</button>
-      </form>
+        >
+          <input
+            aria-label="Coupon code"
+            placeholder="Enter a code"
+            value={input}
+            onChange={(e) => {
+              I(e.target.value);
+              E("");
+            }}
+          />
+          <button className="cta">Apply</button>
+        </form>
+      ) : (
+        <div className="note">
+          Your bag is empty. Add tubs to qualify for these deals.
+        </div>
+      )}
       {error && <p role="alert">{error}</p>}
-      {[false, true].map((locked) => (
-        <section key={String(locked)}>
-          <h2>{locked ? "Unavailable" : "Available"}</h2>
-          {b.offers
-            .filter((o) => !!o.reason === locked)
-            .map((o, i) => (
-              <div
-                className={"ticket " + (chosen === o.code ? "tear" : "")}
-                key={o.code}
-              >
-                <div>
-                  {!locked && !i && (
-                    <strong>Best offer · Save {money(o.paise / 100)}</strong>
-                  )}
-                  <h3>{o.title}</h3>
-                  <small>On orders of {money(o.min)} or more</small>
-                  <details>
-                    <summary>Valid through {o.expires}</summary>One code per
-                    order. Applies to discounted tubs before delivery. Ends at
-                    midnight IST.
-                  </details>
-                  {o.reason && <b>{o.reason}</b>}
+      {[false, true]
+        .filter((locked) => b.offers.some((o) => !!o.reason === locked))
+        .map((locked) => (
+          <section key={String(locked)}>
+            <h2>
+              {!b.count ? "All offers" : locked ? "Unavailable" : "Available"}
+            </h2>
+            {b.offers
+              .filter((o) => !!o.reason === locked)
+              .sort((a, c) =>
+                b.count
+                  ? 0
+                  : Number(a.reason === "Offer expired") -
+                      Number(c.reason === "Offer expired") || a.min - c.min,
+              )
+              .map((o, i) => (
+                <div
+                  className={"ticket " + (chosen === o.code ? "tear" : "")}
+                  key={o.code}
+                >
+                  <div>
+                    {!locked && !i && (
+                      <strong>Best offer · Save {money(o.paise / 100)}</strong>
+                    )}
+                    <h3>{o.title}</h3>
+                    <small>On orders of {money(o.min)} or more</small>
+                    <details>
+                      <summary>Valid through {o.expires}</summary>One code per
+                      order. Applies to discounted tubs before delivery. Ends at
+                      midnight IST.
+                    </details>
+                    {o.reason && <b>{o.reason}</b>}
+                  </div>
+                  <div>
+                    <button
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(o.code);
+                          P(o.code);
+                        } catch {
+                          I(o.code);
+                          E(
+                            b.count
+                              ? "Code entered above."
+                              : "Copy unavailable. Use code " + o.code + ".",
+                          );
+                        }
+                      }}
+                    >
+                      {copied === o.code ? "Copied" : o.code} <Copy size={14} />
+                    </button>
+                    <button
+                      disabled={locked || !!chosen}
+                      className="cta"
+                      onClick={() => submit(o.code)}
+                    >
+                      {b.active?.code === o.code ? "Applied" : "Apply"}
+                    </button>
+                  </div>
                 </div>
-                <div>
-                  <button
-                    onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(o.code);
-                        P(o.code);
-                      } catch {
-                        I(o.code);
-                        E("Code entered above.");
-                      }
-                    }}
-                  >
-                    {copied === o.code ? "Copied" : o.code} <Copy size={14} />
-                  </button>
-                  <button
-                    disabled={locked || !!chosen}
-                    className="cta"
-                    onClick={() => submit(o.code)}
-                  >
-                    {b.active?.code === o.code ? "Applied" : "Apply"}
-                  </button>
-                </div>
-              </div>
-            ))}
-        </section>
-      ))}
+              ))}
+          </section>
+        ))}
     </>
   );
 }

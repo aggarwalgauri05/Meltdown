@@ -118,6 +118,15 @@ function App() {
   const checkout = page === "checkout",
     offers = page === "offers",
     saved = page === "saved";
+  const landing = !page || ["home", "factory", "reviews"].includes(page);
+  useEffect(() => {
+    if (page === "factory" || page === "reviews")
+      document.getElementById(page)?.scrollIntoView();
+  }, [page]);
+  function section(id: string) {
+    if (page === id) document.getElementById(id)?.scrollIntoView();
+    else go(id);
+  }
   return (
     <>
       <header>
@@ -133,26 +142,12 @@ function App() {
             <button className="flavours" onClick={shop}>
               Flavours
             </button>
-            {(!page || page === "home") && (
-              <>
-                <button
-                  className="deskNav"
-                  onClick={() =>
-                    document.querySelector("#factory")?.scrollIntoView()
-                  }
-                >
-                  The factory
-                </button>
-                <button
-                  className="deskNav"
-                  onClick={() =>
-                    document.querySelector("#reviews")?.scrollIntoView()
-                  }
-                >
-                  Reviews
-                </button>
-              </>
-            )}
+            <button className="deskNav" onClick={() => section("factory")}>
+              The factory
+            </button>
+            <button className="deskNav" onClick={() => section("reviews")}>
+              Reviews
+            </button>
             <button onClick={() => go("offers")}>Offers</button>
             <button
               aria-label="Favourites"
@@ -167,8 +162,8 @@ function App() {
           </nav>
         </div>
       </header>
-      <main className={!page || page === "home" ? "" : "shell"} tabIndex={-1}>
-        {!page || page === "home" ? (
+      <main className={landing ? "" : "shell"} tabIndex={-1}>
+        {landing ? (
           <Home
             shop={shop}
             buy={(id, size) => {
@@ -218,13 +213,13 @@ function App() {
             <h1>
               {checkout ? "Checkout." : offers ? "Sweet deals." : "Your bag."}
             </h1>
-            {!lines.length ? (
+            {!lines.length && !offers ? (
               <div className="empty">
                 <div className="mini">
                   <Stack lines={[]} />
                 </div>
                 <h2>Just the cone for now.</h2>
-                <p>Add a tub to see your offers.</p>
+                <p>Pick a flavour to start your stack.</p>
                 <button className="cta" onClick={shop}>
                   Explore flavours
                 </button>
@@ -253,13 +248,26 @@ function App() {
                     />
                   )}
                 </section>
-                <Summary
-                  lines={lines}
-                  b={b}
-                  checkout={
-                    !checkout && !offers ? () => go("checkout") : undefined
-                  }
-                />
+                {!lines.length ? (
+                  <aside>
+                    <h2>Pick your deal</h2>
+                    <p>
+                      Browse the offers now. Add tubs to meet a minimum, then
+                      apply one code per order.
+                    </p>
+                    <button className="cta" onClick={shop}>
+                      Explore flavours
+                    </button>
+                  </aside>
+                ) : (
+                  <Summary
+                    lines={lines}
+                    b={b}
+                    checkout={
+                      !checkout && !offers ? () => go("checkout") : undefined
+                    }
+                  />
+                )}
               </div>
             )}
           </section>

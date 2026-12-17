@@ -18,6 +18,7 @@ npm test
 npm run build
 npx playwright install chromium --only-shell
 node home-check.mjs
+node header-check.mjs
 node edge.mjs
 node journey.mjs
 node journey.mjs --video
