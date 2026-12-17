@@ -1,6 +1,6 @@
 # MELTDOWN
 
-A five-screen mock gelateria built for the Quickeee engineering assignment. All products, prices, offers and transactions are fictional. Use demo information only.
+An interactive parlour landing page and five-screen mock shopping flow built for the Quickeee engineering assignment. All products, prices, offers and transactions are fictional. Use demo information only.
 
 ## Run and test
 
@@ -17,6 +17,7 @@ For a production build and the browser checks, run these from the same directory
 npm test
 npm run build
 npx playwright install chromium --only-shell
+node home-check.mjs
 node edge.mjs
 node journey.mjs
 node journey.mjs --video
@@ -25,6 +26,10 @@ node journey.mjs --video
 The last two commands write screenshots and a WebM recording to test-results. Browser tests open the built dist/index.html directly. The build bundles fonts, scripts, styling and artwork into a single HTML file. Meltdown.html is a copy of that file. Serve dist on a static host for consistent storage and clipboard permissions across browsers. The hash routes require no server rewrites.
 
 ## Design and decisions
+
+The root page opens on Mr. Melty’s illustrated counter. The striped awning, mascot entrance and machine gears use GSAP with ScrollTrigger. CSS animates the conveyor, flavour pipe and marquee. The bell chimes on interaction when motion is on. The pause control and reduced-motion setting disable ambient movement. The Flavours link and Get scooping open the catalogue. Selecting the logo returns to the parlour.
+
+Visitors can cycle through all twelve flavours, order directly at the factory or use the two-question quiz. The quiz is a small lookup table. The scoop wall accepts real user input, stored in this browser under melty-notes. No reviews are prewritten or shared across devices. The shop credit appears in a shared footer below every view.
 
 I wanted shoppers to see a flavour change the order before they reached the bag. The opening cone is an optional trio. The bag is empty until the shopper adds the trio or picks a tub. A new scoop drops onto the cone when a flavour is added. The cone visualises up to three tubs. Line items and totals always include the full order. The receipt rebuilds the cone from the order snapshot.
 
@@ -49,4 +54,4 @@ A cherry-red wordmark, cream paper, pink arch and individual tub illustrations g
 
 The compact offline build downloads all assets together. A hosted catalogue could lazy-load larger images. The saved address and banks are examples. A real checkout needs server-side stock checks, authoritative prices, idempotent orders and a secure payment provider. I would add hardware Safari and screen reader checks and test whether shoppers want an expanded cone preview for larger orders.
 
-AI assisted the implementation and generated the original packaging, scoop and cone artwork. These are illustrative assets. The brief mentions free stock or mock API images, so confirm generated artwork is acceptable before submission. Fonts are Caprasimo, Bagel Fat One, Caveat and DM Sans from Fontsource. Interface icons are Lucide.
+AI assisted the implementation and generated the original mascot, packaging, scoop and cone artwork. These are illustrative assets. The brief mentions free stock or mock API images, so confirm generated artwork is acceptable before submission. Fonts are Caprasimo, Bagel Fat One, Caveat and DM Sans from Fontsource. Interface icons are Lucide.
